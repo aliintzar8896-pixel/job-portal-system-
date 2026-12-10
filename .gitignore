@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.vite/
+dist/
+*.log
+backend/public/uploads/

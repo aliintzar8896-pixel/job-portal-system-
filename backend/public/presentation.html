@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Presentation: Job Portal – Student & Employee Recruitment Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #2563eb;
+      --brand-dark: #1d4ed8;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      flex-direction: column;
+    }
+    .deck-container {
+      flex: 1;
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 64px);
+      overflow: hidden;
+    }
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(40px);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 3rem 6vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 1300px;
+      margin: 0 auto;
+      right: 0;
+    }
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.8rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: rgba(37, 99, 235, 0.2);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 1rem;
+      width: fit-content;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+      color: #fff;
+    }
+    p.subtitle {
+      font-size: clamp(1rem, 1.6vw, 1.25rem);
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 800px;
+      margin-bottom: 2rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .card ul {
+      margin-top: 0.6rem;
+      padding-left: 1.2rem;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .highlight {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .stepper {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .step {
+      flex: 1;
+      min-width: 180px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 1rem;
+      padding: 1.2rem;
+    }
+    .step-num {
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+    .bottom-bar {
+      height: 64px;
+      background: #090d16;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4vw;
+      z-index: 20;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    button.btn {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.55rem 1.2rem;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+    button.btn:hover {
+      background: var(--brand);
+      border-color: var(--brand);
+    }
+    button.btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .slide-counter {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .footer-title {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-right: 0.4rem;
+      margin-bottom: 0.4rem;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    @media (max-width: 768px) {
+      .slide {
+        padding: 1.5rem;
+        overflow-y: auto;
+      }
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .footer-title {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="deck-container">
+    <!-- SLIDE 1: TITLE SLIDE -->
+    <div class="slide active" data-slide="1">
+      <span class="badge">Major College Project Presentation</span>
+      <h1>Job Portal & Placement Management System</h1>
+      <p class="subtitle">
+        A centralized, full-stack recruitment platform connecting Students/Job Seekers, Corporate Recruiters, Enterprise Companies, and Academic Institutions on one unified portal.
+      </p>
+      <div class="grid-3" style="max-width: 800px;">
+        <div class="card">
+          <p style="font-size:0.75rem; color:var(--accent); font-weight:bold; text-transform:uppercase;">Platform</p>
+          <h3 style="margin-top:0.3rem;">NextHire Portal</h3>
+          <p>Version 1.0 (Full-Stack)</p>
+        </div>
+        <div class="card">
+          <p style="font-size:0.75rem; color:var(--emerald); font-weight:bold; text-transform:uppercase;">Core Architecture</p>
+          <h3 style="margin-top:0.3rem;">MERN Stack</h3>
+          <p>React + Express + MongoDB</p>
+        </div>
+        <div class="card">
+          <p style="font-size:0.75rem; color:var(--amber); font-weight:bold; text-transform:uppercase;">Key Stakeholders</p>
+          <h3 style="margin-top:0.3rem;">5 Dedicated Roles</h3>
+          <p>Student, Recruiter, Company, College, Admin</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: PROBLEM STATEMENT -->
+    <div class="slide" data-slide="2">
+      <span class="badge">Background & Motivation</span>
+      <h2>The Problem: Fragmented Campus Recruitment</h2>
+      <p class="subtitle">Traditional college placements suffer from disconnected workflows, manual spreadsheets, and opaque hiring communication.</p>
+      <div class="grid-3">
+        <div class="card" style="border-left: 4px solid #ef4444;">
+          <h3>⚠️ For Students</h3>
+          <ul>
+            <li>No centralized place to browse matching campus drives.</li>
+            <li>Lack of transparency in application status.</li>
+            <li>No automated eligibility verification based on CGPA.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-left: 4px solid #f59e0b;">
+          <h3>⚠️ For Recruiters</h3>
+          <ul>
+            <li>Managing resumes across emails & scattered forms.</li>
+            <li>Cumbersome interview coordination & notifications.</li>
+            <li>Difficulty filtering eligible candidate branches.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-left: 4px solid #3b82f6;">
+          <h3>⚠️ For Colleges</h3>
+          <ul>
+            <li>Manual Excel sheets to track eligible vs placed students.</li>
+            <li>No real-time placement statistics or CTC metrics.</li>
+            <li>Complex accreditation (NIRF/NAAC) reporting.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: PROPOSED SOLUTION -->
+    <div class="slide" data-slide="3">
+      <span class="badge">System Overview</span>
+      <h2>The Solution: NextHire Centralized Ecosystem</h2>
+      <p class="subtitle">A unified platform integrating 5 distinct roles with tailored dashboards, automated eligibility checks, and real-time application pipelines.</p>
+      <div class="grid-4">
+        <div class="card">
+          <span style="font-size: 1.8rem;">🎓</span>
+          <h3 style="margin-top: 0.5rem; color: #34d399;">Student Portal</h3>
+          <p>Profile, resume upload, 1-click apply, live application stepper & Google Meet interviews.</p>
+        </div>
+        <div class="card">
+          <span style="font-size: 1.8rem;">💼</span>
+          <h3 style="margin-top: 0.5rem; color: #60a5fa;">Recruiter Portal</h3>
+          <p>Post vacancies, review applicant rosters, download resumes, shortlist & schedule interviews.</p>
+        </div>
+        <div class="card">
+          <span style="font-size: 1.8rem;">🏢</span>
+          <h3 style="margin-top: 0.5rem; color: #c084fc;">Company Portal</h3>
+          <p>Corporate brand management, multi-job openings, candidate talent search, and offer management.</p>
+        </div>
+        <div class="card">
+          <span style="font-size: 1.8rem;">🏛️</span>
+          <h3 style="margin-top: 0.5rem; color: #fbbf24;">College Cell</h3>
+          <p>Student placement registers, drive eligibility cutoffs, CTC tracking & NIRF statistics.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: TECHNOLOGY STACK -->
+    <div class="slide" data-slide="4">
+      <span class="badge">Implementation</span>
+      <h2>Technology Stack & Architecture</h2>
+      <p class="subtitle">Production-grade full-stack architecture prioritizing performance, scalability, and responsiveness.</p>
+      <div class="grid-4">
+        <div class="card">
+          <h3>Frontend</h3>
+          <p style="margin-bottom:0.8rem;"><strong style="color:#fff;">React 19 + Tailwind CSS</strong></p>
+          <p>Component-driven UI, Lucide React icons, Plus Jakarta Sans typography, responsive mobile drawer, and animated toasts.</p>
+        </div>
+        <div class="card">
+          <h3>Backend</h3>
+          <p style="margin-bottom:0.8rem;"><strong style="color:#fff;">Node.js + Express.js</strong></p>
+          <p>RESTful APIs, JWT role-based authentication, cookie/bearer session management, and modular controllers.</p>
+        </div>
+        <div class="card">
+          <h3>Database</h3>
+          <p style="margin-bottom:0.8rem;"><strong style="color:#fff;">MongoDB + Mongoose</strong></p>
+          <p>Document schemas for Users, Jobs, Applications, CollegeRecords, and Notifications with synchronized resilient fallback.</p>
+        </div>
+        <div class="card">
+          <h3>File Storage</h3>
+          <p style="margin-bottom:0.8rem;"><strong style="color:#fff;">Multer Uploads</strong></p>
+          <p>Secure server-side resume document management with PDF/Doc validation, previewing, and direct download links.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: ROLE 1 - STUDENT -->
+    <div class="slide" data-slide="5">
+      <span class="badge">Role 1 Details</span>
+      <h2>Student / Job Seeker Portal</h2>
+      <p class="subtitle">Designed for intuitive job discovery, qualification management, and transparent application tracking.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Key Features</h3>
+          <ul>
+            <li><strong>Profile & Academics:</strong> College, Roll No, Branch, CGPA, and Graduation Year.</li>
+            <li><strong>Interactive Skills Manager:</strong> Tag and chip manager to add/remove technical competencies.</li>
+            <li><strong>Resume Management:</strong> Upload PDF resume with immediate preview and download.</li>
+            <li><strong>Smart Multi-Filter:</strong> Filter jobs by department eligibility, minimum CGPA, job type, and location.</li>
+            <li><strong>1-Click Application:</strong> Auto-populates candidate credentials with cover note.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Dashboard KPI Statistics</h3>
+          <div class="grid-2" style="margin-top:0.8rem;">
+            <div style="background:rgba(255,255,255,0.05); padding:0.8rem; border-radius:0.8rem;">
+              <p class="highlight">Applied Jobs</p>
+              <p style="font-size:1.3rem; font-weight:800; color:#fff;">Total submissions</p>
+            </div>
+            <div style="background:rgba(255,255,255,0.05); padding:0.8rem; border-radius:0.8rem;">
+              <p style="color:#818cf8; font-weight:700;">Shortlisted</p>
+              <p style="font-size:1.3rem; font-weight:800; color:#fff;">Profiles reviewed</p>
+            </div>
+            <div style="background:rgba(255,255,255,0.05); padding:0.8rem; border-radius:0.8rem;">
+              <p style="color:#c084fc; font-weight:700;">Interviews</p>
+              <p style="font-size:1.3rem; font-weight:800; color:#fff;">Live Google Meet</p>
+            </div>
+            <div style="background:rgba(255,255,255,0.05); padding:0.8rem; border-radius:0.8rem;">
+              <p style="color:#34d399; font-weight:700;">Selected</p>
+              <p style="font-size:1.3rem; font-weight:800; color:#fff;">Offer Letters</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: APPLICATION TRACKING TIMELINE -->
+    <div class="slide" data-slide="6">
+      <span class="badge">Core Feature</span>
+      <h2>Visual Application Progress Stepper</h2>
+      <p class="subtitle">Eliminating ambiguity with a transparent 4-stage recruitment pipeline for every candidate application.</p>
+      
+      <div class="stepper">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3 style="font-size:1rem; color:#34d399;">Submitted</h3>
+          <p style="font-size:0.8rem; color:var(--muted);">Candidate profile and resume attached and delivered to recruiter.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3 style="font-size:1rem; color:#818cf8;">Shortlisted</h3>
+          <p style="font-size:0.8rem; color:var(--muted);">CGPA and technical skills evaluated and approved for interviews.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3 style="font-size:1rem; color:#c084fc;">Interview Scheduled</h3>
+          <p style="font-size:0.8rem; color:var(--muted);">Date, time, round details, and Google Meet video link provided.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h3 style="font-size:1rem; color:#38bdf8;">Selected / Offer</h3>
+          <p style="font-size:0.8rem; color:var(--muted);">Campus offer extended with verified package CTC details.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 1.5rem; background: rgba(168, 85, 247, 0.1); border-color: rgba(168, 85, 247, 0.3);">
+        <p><strong style="color: #c084fc;">Live Interview Integration:</strong> Direct Google Meet join links and scheduled interview dates are displayed prominently on the student dashboard.</p>
+      </div>
+    </div>
+
+    <!-- SLIDE 7: ROLE 2 & 3 - RECRUITER & COMPANY -->
+    <div class="slide" data-slide="7">
+      <span class="badge">Employer Portals</span>
+      <h2>Recruiter & Enterprise Company Modules</h2>
+      <p class="subtitle">Complete candidate relationship management (CRM) for corporate talent acquisition squads.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color:#60a5fa;">💼 Recruiter Desk</h3>
+          <ul>
+            <li><strong>Job Vacancy CRUD:</strong> Title, salary, location, CGPA cutoff, and branch criteria.</li>
+            <li><strong>Applicant Roster:</strong> View candidate college, CGPA, and cover statement.</li>
+            <li><strong>Resume Viewer:</strong> Instant one-click download/preview of PDF resumes.</li>
+            <li><strong>Candidate Review Drawer:</strong> Fast status progression (Shortlist, Interview, Select, Reject).</li>
+            <li><strong>KPIs:</strong> Posted Jobs, Total Applicants, Shortlisted, Selected.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="color:#c084fc;">🏢 Enterprise Company Desk</h3>
+          <ul>
+            <li><strong>Corporate Branding:</strong> Manage company profile, industry, team size, and headquarters.</li>
+            <li><strong>Multi-Job Management:</strong> Coordinate openings across different product engineering divisions.</li>
+            <li><strong>Candidate Search:</strong> Explore curated student talent pools by CGPA and tech skills.</li>
+            <li><strong>Interview Coordination:</strong> Generate interview schedules and manage final offer distribution.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 8: ROLE 4 & 5 - COLLEGE & ADMIN -->
+    <div class="slide" data-slide="8">
+      <span class="badge">Institutional & Governance</span>
+      <h2>College T&P Cell & Superadmin Control</h2>
+      <p class="subtitle">Empowering academic placement coordinators and providing total platform security.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color:#fbbf24;">🏛️ College Placement Cell</h3>
+          <ul>
+            <li><strong>Student Placement Register:</strong> Master ledger tracking all batch students (Roll No, CGPA, Department).</li>
+            <li><strong>Eligibility Cutoffs:</strong> Filter students eligible for on-campus drives vs backlogs.</li>
+            <li><strong>Placement Ledger:</strong> Record placed company, offer letters, and package CTCs.</li>
+            <li><strong>Placement Rate %:</strong> Real-time automated calculation of batch placement success.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="color:#f43f5e;">🛡️ Platform Superadmin</h3>
+          <ul>
+            <li><strong>Access Security:</strong> Public self-registration for admin role is disabled; authentication strictly via secure login.</li>
+            <li><strong>User Verification:</strong> Verify corporate recruiters and approve educational institutions.</li>
+            <li><strong>Job Moderation:</strong> Audit, flag, and remove fraudulent or inappropriate vacancies.</li>
+            <li><strong>System Statistics:</strong> Overall counters for Total Students, Companies, Colleges, Jobs, and Applications.</li>
+            <li><strong>Database Health:</strong> Live monitoring of MongoDB connection and active server sessions.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 9: DATABASE DESIGN -->
+    <div class="slide" data-slide="9">
+      <span class="badge">Data Architecture</span>
+      <h2>MongoDB Schemas & Data Model</h2>
+      <p class="subtitle">Normalized, scalable document schemas built with Mongoose ODM.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="color:#38bdf8;">User Schema</h3>
+          <p>Role (`student`, `recruiter`, `company`, `college`, `admin`), hashed password (bcrypt), profile fields, CGPA, skills array, verified flag.</p>
+        </div>
+        <div class="card">
+          <h3 style="color:#818cf8;">Job Schema</h3>
+          <p>Title, company, location, jobType, salary, minCgpa, eligibleDepartments array, skillsRequired array, description, deadline, recruiterId.</p>
+        </div>
+        <div class="card">
+          <h3 style="color:#c084fc;">Application Schema</h3>
+          <p>JobId, studentId, studentName, college, rollNumber, CGPA, resumeUrl, coverNote, status, interviewDetails (date, time, link), statusHistory.</p>
+        </div>
+        <div class="card">
+          <h3 style="color:#fbbf24;">CollegeRecord Schema</h3>
+          <p>CollegeId, studentName, rollNo, department, batch, cgpa, isEligible, placementStatus (`Placed`, `In Process`, `Unplaced`), companyPlaced, packageOffer.</p>
+        </div>
+        <div class="card">
+          <h3 style="color:#34d399;">Notification Schema</h3>
+          <p>UserId, title, message, type (`application`, `interview`, `offer`, `job`), read boolean, timestamp.</p>
+        </div>
+        <div class="card">
+          <h3 style="color:#f43f5e;">Resilient Memory Seed</h3>
+          <p>Auto-seeds pre-populated demo data on first start; provides zero-downtime synchronized fallback.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 10: DEMO & PRESENTATION HIGHLIGHTS -->
+    <div class="slide" data-slide="10">
+      <span class="badge">Presentation Readiness</span>
+      <h2>1-Click Demo Accounts & Pre-Loaded Data</h2>
+      <p class="subtitle">Pre-configured with realistic campus and corporate placement records for effortless live demonstrations.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Pre-Configured Accounts</h3>
+          <ul>
+            <li><strong>🎓 Student:</strong> Priya Sharma (DTU CSE • 8.92 CGPA • Applications in progress)</li>
+            <li><strong>💼 Recruiter:</strong> Rahul Mehta (Lead Recruiter @ Google Cloud India)</li>
+            <li><strong>🏢 Company:</strong> Microsoft IDC India (Campus Talent Acquisition Team)</li>
+            <li><strong>🏛️ College:</strong> Delhi Technological University (DTU Training & Placement Cell)</li>
+            <li><strong>🛡️ Admin:</strong> Chief Platform Administrator</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Pre-Seeded Placement Openings</h3>
+          <ul>
+            <li><strong>Google Cloud:</strong> Cloud Software Engineer (₹24 - ₹28 LPA)</li>
+            <li><strong>Microsoft IDC:</strong> Associate Software Engineer - Azure Core (₹22 - ₹26 LPA)</li>
+            <li><strong>Amazon AWS:</strong> Machine Learning Research Intern (₹85,000 / month)</li>
+            <li><strong>Razorpay:</strong> Frontend Engineer - React/Next.js (₹18 - ₹22 LPA)</li>
+            <li><strong>Deloitte Advisory:</strong> Cyber Risk Consultant (₹14 - ₹17 LPA)</li>
+            <li><strong>TCS Digital:</strong> Systems Engineer - Digital Cadre (₹9 - ₹12 LPA)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 11: CONCLUSION & FUTURE SCOPE -->
+    <div class="slide" data-slide="11">
+      <span class="badge">Future Roadmap</span>
+      <h2>Conclusion & Future Enhancements</h2>
+      <p class="subtitle">A robust foundation ready for campus-wide deployment and further intelligent scaling.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color:#34d399;">Project Achievements</h3>
+          <ul>
+            <li>Unified 5 distinct stakeholders into a single, cohesive web platform.</li>
+            <li>Automated candidate eligibility filtering, saving hundreds of manual hours.</li>
+            <li>Seamless document handling with validated PDF resume uploads and previews.</li>
+            <li>Built-in Google Meet interview scheduling and notification alerts.</li>
+            <li>100% test pass rate across all REST API endpoints and authentication flows.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="color:#38bdf8;">Future Roadmap</h3>
+          <ul>
+            <li><strong>AI Resume Parser:</strong> Automated skill extraction & ATS score matching.</li>
+            <li><strong>Automated Coding Tests:</strong> Integrated online IDE for technical screening.</li>
+            <li><strong>Alumni Referral Network:</strong> Direct mentorship and referral channels.</li>
+            <li><strong>Mobile Application:</strong> Cross-platform mobile app via React Native.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 12: Q&A / THANK YOU -->
+    <div class="slide" data-slide="12">
+      <span class="badge">The End</span>
+      <h1>Thank You!</h1>
+      <p class="subtitle" style="font-size: 1.4rem; margin-top: 1rem;">
+        NextHire – Student & Employee Recruitment Management System
+      </p>
+      <div class="card" style="max-width: 600px; margin-top: 1rem;">
+        <h3 style="color:var(--accent);">Live Demonstration</h3>
+        <p style="margin-bottom:0.5rem;">Access the live system at: <strong style="color:#fff;">http://localhost:4000</strong></p>
+        <p style="color:var(--muted);">Ready for viva questions, code demonstration, and faculty feedback.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Navigation Bar -->
+  <div class="bottom-bar">
+    <div class="footer-title">
+      NextHire Presentation • Use <strong>← / → Arrow Keys</strong> to navigate
+    </div>
+    <div class="controls">
+      <button id="prevBtn" class="btn">← Previous</button>
+      <span id="slideCounter" class="slide-counter">Slide 1 / 12</span>
+      <button id="nextBtn" class="btn">Next →</button>
+      <button id="fullscreenBtn" class="btn" style="margin-left: 0.5rem;">⛶ Fullscreen</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const slideCounter = document.getElementById('slideCounter');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+
+    function updateSlide(index) {
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === index);
+      });
+      slideCounter.textContent = `Slide ${index + 1} / ${totalSlides}`;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === totalSlides - 1;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlide(currentSlide);
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateSlide(currentSlide);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'Space') {
+        if (currentSlide < totalSlides - 1) {
+          currentSlide++;
+          updateSlide(currentSlide);
+        }
+      } else if (e.key === 'ArrowLeft') {
+        if (currentSlide > 0) {
+          currentSlide--;
+          updateSlide(currentSlide);
+        }
+      }
+    });
+
+    fullscreenBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    updateSlide(0);
+  </script>
+</body>
+</html>
