@@ -1,3 +1,4 @@
+import { apiFetch, apiUrl } from '../api.js';
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -30,8 +31,8 @@ export const StudentDashboard = ({ setView, onSelectJob }) => {
     const loadDashboardData = async () => {
       try {
         const [statsRes, appsRes] = await Promise.all([
-          fetch('/api/stats/dashboard', { headers: { Authorization: `Bearer ${token}` } }),
-          fetch('/api/applications/my', { headers: { Authorization: `Bearer ${token}` } }),
+          apiFetch('/api/stats/dashboard', { headers: { Authorization: `Bearer ${token}` } }),
+          apiFetch('/api/applications/my', { headers: { Authorization: `Bearer ${token}` } }),
         ]);
 
         if (statsRes.ok) {
@@ -281,7 +282,7 @@ export const StudentDashboard = ({ setView, onSelectJob }) => {
               <div className="flex justify-between text-slate-600">
                 <span>Active Resume:</span>
                 <a
-                  href={user?.resumeUrl || '/uploads/resumes/sample-priya-sharma-resume.pdf'}
+                  href={apiUrl(user?.resumeUrl || '/uploads/resumes/sample-priya-sharma-resume.pdf')}
                   target="_blank"
                   rel="noreferrer"
                   className="font-bold text-brand-600 underline truncate max-w-[130px]"

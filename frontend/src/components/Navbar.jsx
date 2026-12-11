@@ -1,3 +1,4 @@
+import { apiFetch } from '../api.js';
 import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -38,7 +39,7 @@ export const Navbar = ({ currentView, setView }) => {
     const fetchNotifs = async () => {
       try {
         const token = localStorage.getItem('jobportal_token');
-        const res = await fetch('/api/notifications', {
+        const res = await apiFetch('/api/notifications', {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (res.ok) {

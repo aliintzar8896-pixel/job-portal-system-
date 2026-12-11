@@ -1,3 +1,4 @@
+import { apiFetch } from '../api.js';
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -36,7 +37,7 @@ export const JobsPage = ({ onSelectJob, onApplyClick, initialFilter = null }) =>
       if (department && department !== 'All Departments') params.set('department', department);
       if (minCgpa) params.set('minCgpa', minCgpa);
 
-      const res = await fetch(`/api/jobs?${params.toString()}`);
+      const res = await apiFetch(`/api/jobs?${params.toString()}`);
       if (res.ok) {
         const data = await res.json();
         let list = data.jobs || [];

@@ -1,3 +1,4 @@
+import { apiFetch, apiUrl } from '../api.js';
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -38,7 +39,7 @@ export const CandidateReviewModal = ({ application, onClose, onStatusUpdated }) 
   const handleUpdateStatus = async (newStatus) => {
     setUpdating(true);
     try {
-      const res = await fetch(`/api/applications/${application.id || application._id}/status`, {
+      const res = await apiFetch(`/api/applications/${application.id || application._id}/status`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -132,7 +133,7 @@ export const CandidateReviewModal = ({ application, onClose, onStatusUpdated }) 
               </div>
             </div>
             <a
-              href={application.resumeUrl || '/uploads/resumes/sample-priya-sharma-resume.pdf'}
+              href={apiUrl(application.resumeUrl || '/uploads/resumes/sample-priya-sharma-resume.pdf')}
               target="_blank"
               rel="noreferrer"
               download

@@ -1,3 +1,4 @@
+import { apiFetch } from '../api.js';
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -50,7 +51,7 @@ export const PostJobModal = ({ onClose, onSuccess, initialJob = null }) => {
       const url = initialJob ? `/api/jobs/${initialJob.id || initialJob._id}` : '/api/jobs';
       const method = initialJob ? 'PUT' : 'POST';
 
-      const res = await fetch(url, {
+      const res = await apiFetch(url, {
         method,
         headers: {
           'Content-Type': 'application/json',

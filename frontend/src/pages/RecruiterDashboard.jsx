@@ -1,3 +1,4 @@
+import { apiFetch, apiUrl } from '../api.js';
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -40,9 +41,9 @@ export const RecruiterDashboard = () => {
   const loadData = async () => {
     try {
       const [statsRes, jobsRes, appsRes] = await Promise.all([
-        fetch('/api/stats/dashboard', { headers: { Authorization: `Bearer ${token}` } }),
-        fetch(`/api/jobs?recruiterId=${user?.id || user?._id}`),
-        fetch('/api/applications/recruiter', { headers: { Authorization: `Bearer ${token}` } }),
+        apiFetch('/api/stats/dashboard', { headers: { Authorization: `Bearer ${token}` } }),
+        apiFetch(`/api/jobs?recruiterId=${user?.id || user?._id}`),
+        apiFetch('/api/applications/recruiter', { headers: { Authorization: `Bearer ${token}` } }),
       ]);
 
       if (statsRes.ok) {
@@ -71,7 +72,7 @@ export const RecruiterDashboard = () => {
   const handleDeleteJob = async (jobId) => {
     if (!window.confirm('Are you sure you want to delete this job vacancy?')) return;
     try {
-      const res = await fetch(`/api/jobs/${jobId}`, {
+      const res = await apiFetch(`/api/jobs/${jobId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -236,7 +237,7 @@ export const RecruiterDashboard = () => {
                       </td>
                       <td className="py-3.5">
                         <a
-                          href={app.resumeUrl || '/uploads/resumes/sample-priya-sharma-resume.pdf'}
+                          href={apiUrl(app.resumeUrl || '/uploads/resumes/sample-priya-sharma-resume.pdf')}
                           target="_blank"
                           rel="noreferrer"
                           download

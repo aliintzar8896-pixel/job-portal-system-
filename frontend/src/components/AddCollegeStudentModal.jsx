@@ -1,3 +1,4 @@
+import { apiFetch } from '../api.js';
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -35,7 +36,7 @@ export const AddCollegeStudentModal = ({ onClose, onSuccess, initialStudent = nu
       const url = initialStudent ? `/api/college/students/${initialStudent.id || initialStudent._id}` : '/api/college/students';
       const method = initialStudent ? 'PUT' : 'POST';
 
-      const res = await fetch(url, {
+      const res = await apiFetch(url, {
         method,
         headers: {
           'Content-Type': 'application/json',

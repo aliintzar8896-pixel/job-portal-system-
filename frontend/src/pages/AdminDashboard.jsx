@@ -1,3 +1,4 @@
+import { apiFetch } from '../api.js';
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -37,9 +38,9 @@ export const AdminDashboard = () => {
   const loadData = async () => {
     try {
       const [statsRes, usersRes, jobsRes] = await Promise.all([
-        fetch('/api/stats/dashboard', { headers: { Authorization: `Bearer ${token}` } }),
-        fetch('/api/admin/users', { headers: { Authorization: `Bearer ${token}` } }),
-        fetch('/api/jobs'),
+        apiFetch('/api/stats/dashboard', { headers: { Authorization: `Bearer ${token}` } }),
+        apiFetch('/api/admin/users', { headers: { Authorization: `Bearer ${token}` } }),
+        apiFetch('/api/jobs'),
       ]);
 
       if (statsRes.ok) {
@@ -65,7 +66,7 @@ export const AdminDashboard = () => {
 
   const toggleVerify = async (userId) => {
     try {
-      const res = await fetch(`/api/admin/users/${userId}/verify`, {
+      const res = await apiFetch(`/api/admin/users/${userId}/verify`, {
         method: 'PUT',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -82,7 +83,7 @@ export const AdminDashboard = () => {
   const handleDeleteJob = async (jobId) => {
     if (!window.confirm('Are you sure you want to remove this job post as administrator?')) return;
     try {
-      const res = await fetch(`/api/jobs/${jobId}`, {
+      const res = await apiFetch(`/api/jobs/${jobId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });

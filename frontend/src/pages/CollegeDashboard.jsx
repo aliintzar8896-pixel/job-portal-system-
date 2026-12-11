@@ -1,3 +1,4 @@
+import { apiFetch } from '../api.js';
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -39,8 +40,8 @@ export const CollegeDashboard = () => {
   const loadData = async () => {
     try {
       const [statsRes, studentsRes] = await Promise.all([
-        fetch('/api/stats/dashboard', { headers: { Authorization: `Bearer ${token}` } }),
-        fetch('/api/college/students', { headers: { Authorization: `Bearer ${token}` } }),
+        apiFetch('/api/stats/dashboard', { headers: { Authorization: `Bearer ${token}` } }),
+        apiFetch('/api/college/students', { headers: { Authorization: `Bearer ${token}` } }),
       ]);
 
       if (statsRes.ok) {
@@ -65,7 +66,7 @@ export const CollegeDashboard = () => {
   const handleDeleteStudent = async (studentId) => {
     if (!window.confirm('Are you sure you want to remove this student record?')) return;
     try {
-      const res = await fetch(`/api/college/students/${studentId}`, {
+      const res = await apiFetch(`/api/college/students/${studentId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });

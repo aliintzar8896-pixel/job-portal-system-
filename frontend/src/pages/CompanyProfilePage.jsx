@@ -1,3 +1,4 @@
+import { apiFetch } from '../api.js';
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -18,7 +19,7 @@ export const CompanyProfilePage = ({ onSelectJob }) => {
   useEffect(() => {
     const fetchJobs = async () => {
       try {
-        const res = await fetch('/api/jobs');
+        const res = await apiFetch('/api/jobs');
         if (res.ok) {
           const data = await res.json();
           setCompanyJobs(data.jobs || []);

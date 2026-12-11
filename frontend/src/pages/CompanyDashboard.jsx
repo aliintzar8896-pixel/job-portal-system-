@@ -1,3 +1,4 @@
+import { apiFetch } from '../api.js';
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -44,9 +45,9 @@ export const CompanyDashboard = ({ setView }) => {
   const loadData = async () => {
     try {
       const [statsRes, jobsRes, appsRes] = await Promise.all([
-        fetch('/api/stats/dashboard', { headers: { Authorization: `Bearer ${token}` } }),
-        fetch('/api/jobs'),
-        fetch('/api/applications/recruiter', { headers: { Authorization: `Bearer ${token}` } }),
+        apiFetch('/api/stats/dashboard', { headers: { Authorization: `Bearer ${token}` } }),
+        apiFetch('/api/jobs'),
+        apiFetch('/api/applications/recruiter', { headers: { Authorization: `Bearer ${token}` } }),
       ]);
 
       if (statsRes.ok) {

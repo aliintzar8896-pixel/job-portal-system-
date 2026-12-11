@@ -1,3 +1,4 @@
+import { apiFetch } from '../api.js';
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -27,7 +28,7 @@ export const HomePage = ({ setView, onSelectJob, setJobSearchFilter }) => {
   useEffect(() => {
     const loadFeatured = async () => {
       try {
-        const res = await fetch('/api/jobs');
+        const res = await apiFetch('/api/jobs');
         if (res.ok) {
           const data = await res.json();
           setFeaturedJobs((data.jobs || []).slice(0, 6));

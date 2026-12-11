@@ -1,3 +1,4 @@
+import { apiFetch, apiUrl } from '../api.js';
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -24,7 +25,7 @@ export const ApplicationTrackingPage = ({ setView }) => {
   useEffect(() => {
     const fetchApps = async () => {
       try {
-        const res = await fetch('/api/applications/my', {
+        const res = await apiFetch('/api/applications/my', {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (res.ok) {
@@ -286,7 +287,7 @@ export const ApplicationTrackingPage = ({ setView }) => {
                     <span>Attached Resume: {app.resumeOriginalName || 'Priya_Resume.pdf'}</span>
                   </span>
                   <a
-                    href={app.resumeUrl || '/uploads/resumes/sample-priya-sharma-resume.pdf'}
+                    href={apiUrl(app.resumeUrl || '/uploads/resumes/sample-priya-sharma-resume.pdf')}
                     target="_blank"
                     rel="noreferrer"
                     download

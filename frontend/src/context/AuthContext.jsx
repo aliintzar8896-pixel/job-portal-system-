@@ -1,3 +1,4 @@
+import { apiFetch } from '../api.js';
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useToast } from './ToastContext';
 
@@ -16,7 +17,7 @@ export const AuthProvider = ({ children }) => {
       return;
     }
     try {
-      const res = await fetch('/api/auth/me', {
+      const res = await apiFetch('/api/auth/me', {
         headers: { Authorization: `Bearer ${authToken}` },
       });
       if (res.ok) {
@@ -40,7 +41,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await apiFetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
@@ -61,7 +62,7 @@ export const AuthProvider = ({ children }) => {
 
   const demoLogin = async (role) => {
     try {
-      const res = await fetch('/api/auth/demo-login', {
+      const res = await apiFetch('/api/auth/demo-login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ role }),
@@ -82,7 +83,7 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (formData) => {
     try {
-      const res = await fetch('/api/auth/register', {
+      const res = await apiFetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
@@ -110,7 +111,7 @@ export const AuthProvider = ({ children }) => {
 
   const updateProfile = async (updates) => {
     try {
-      const res = await fetch('/api/auth/profile', {
+      const res = await apiFetch('/api/auth/profile', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -136,7 +137,7 @@ export const AuthProvider = ({ children }) => {
       return false;
     }
     try {
-      const res = await fetch(`/api/jobs/${jobId}/save`, {
+      const res = await apiFetch(`/api/jobs/${jobId}/save`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       });

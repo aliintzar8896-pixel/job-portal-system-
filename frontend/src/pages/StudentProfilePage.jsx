@@ -1,3 +1,4 @@
+import { apiFetch, apiUrl } from '../api.js';
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -64,7 +65,7 @@ export const StudentProfilePage = () => {
     body.append('resume', file);
 
     try {
-      const res = await fetch('/api/resumes/upload', {
+      const res = await apiFetch('/api/resumes/upload', {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
         body,
@@ -323,7 +324,7 @@ export const StudentProfilePage = () => {
 
               <div className="flex items-center gap-2">
                 <a
-                  href={resumeUrl}
+                  href={apiUrl(resumeUrl)}
                   target="_blank"
                   rel="noreferrer"
                   download

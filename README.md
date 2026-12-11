@@ -39,6 +39,24 @@ npm --prefix backend test
 npm --prefix frontend run dev
 ```
 
+## Deploying to Netlify
+
+The Netlify build configuration is in `netlify.toml`; the API service is
+configured as a Render Blueprint in `render.yaml`.
+
+1. Create a MongoDB Atlas database and copy its connection string.
+2. In Render, create a Blueprint from this repository and set `MONGO_URI` to
+   the Atlas connection string. Render generates `JWT_SECRET` automatically.
+3. Copy the deployed Render service URL (for example,
+   `https://nexthire-job-portal-api.onrender.com`).
+4. Import this repository into Netlify. In the site's environment variables,
+   set `VITE_API_URL` to the Render service URL, then trigger a deploy.
+
+The free Render service may sleep when idle, so the first API request can take
+longer. Resume uploads currently use the server's local filesystem and are not
+persistent across service restarts; use persistent/object storage before
+relying on uploaded resumes in production.
+
 ### Environment Configuration
 
 Copy `.env.example` to `.env` in the project root, then set a unique, long

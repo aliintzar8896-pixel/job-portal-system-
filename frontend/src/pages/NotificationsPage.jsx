@@ -1,3 +1,4 @@
+import { apiFetch } from '../api.js';
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -20,7 +21,7 @@ export const NotificationsPage = ({ setView }) => {
 
   const fetchNotifs = async () => {
     try {
-      const res = await fetch('/api/notifications', {
+      const res = await apiFetch('/api/notifications', {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
@@ -40,7 +41,7 @@ export const NotificationsPage = ({ setView }) => {
 
   const handleMarkRead = async (id) => {
     try {
-      await fetch(`/api/notifications/${id}/read`, {
+      await apiFetch(`/api/notifications/${id}/read`, {
         method: 'PUT',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -54,7 +55,7 @@ export const NotificationsPage = ({ setView }) => {
 
   const handleMarkAllRead = async () => {
     try {
-      await fetch('/api/notifications/read-all', {
+      await apiFetch('/api/notifications/read-all', {
         method: 'PUT',
         headers: { Authorization: `Bearer ${token}` },
       });

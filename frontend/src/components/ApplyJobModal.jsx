@@ -1,3 +1,4 @@
+import { apiFetch, apiUrl } from '../api.js';
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -27,7 +28,7 @@ export const ApplyJobModal = ({ job, onClose, onSuccess }) => {
     formData.append('resume', file);
 
     try {
-      const res = await fetch('/api/resumes/upload', {
+      const res = await apiFetch('/api/resumes/upload', {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
         body: formData,
@@ -60,7 +61,7 @@ export const ApplyJobModal = ({ job, onClose, onSuccess }) => {
 
     setSubmitting(true);
     try {
-      const res = await fetch('/api/applications', {
+      const res = await apiFetch('/api/applications', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -130,7 +131,7 @@ export const ApplyJobModal = ({ job, onClose, onSuccess }) => {
                   <div className="min-w-0">
                     <p className="font-bold text-emerald-900 truncate text-xs">{resumeName}</p>
                     <a
-                      href={resumeUrl}
+                      href={apiUrl(resumeUrl)}
                       target="_blank"
                       rel="noreferrer"
                       className="text-[11px] text-emerald-700 underline font-semibold"
