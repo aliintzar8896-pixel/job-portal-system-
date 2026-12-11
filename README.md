@@ -68,4 +68,4 @@ Aap bina password type kiye navbar ya login page par **"Demo Logins"** button pa
 - **Database**: MongoDB (Mongoose ODM) with pre-seeded campus recruitment data & synchronized fallback engine
 - **Port**: `4000` (`http://localhost:4000`)
 
-Repository: `job-portal-system-3`
+Repository: `job-portal-system-`
